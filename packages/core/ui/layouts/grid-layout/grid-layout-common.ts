@@ -12,6 +12,10 @@ function validateArgs(element: View): View {
 	return element;
 }
 
+export function normalizeGridNumber(value: number, minValue: number): number {
+	return Number.isFinite(value) ? Math.max(minValue, Math.trunc(value)) : minValue;
+}
+
 View.prototype.row = 0;
 View.prototype.col = 0;
 View.prototype.rowSpan = 1;
@@ -154,7 +158,7 @@ export class GridLayoutBase extends LayoutBase implements GridLayoutDefinition {
 	protected _cols: Array<ItemSpec> = new Array<ItemSpec>();
 
 	public static getColumn(element: View): number {
-		return validateArgs(element).col;
+		return normalizeGridNumber(validateArgs(element).col, 0);
 	}
 
 	public static setColumn(element: View, value: number): void {
@@ -162,7 +166,7 @@ export class GridLayoutBase extends LayoutBase implements GridLayoutDefinition {
 	}
 
 	public static getColumnSpan(element: View): number {
-		return validateArgs(element).colSpan;
+		return normalizeGridNumber(validateArgs(element).colSpan, 1);
 	}
 
 	public static setColumnSpan(element: View, value: number): void {
@@ -170,7 +174,7 @@ export class GridLayoutBase extends LayoutBase implements GridLayoutDefinition {
 	}
 
 	public static getRow(element: View): number {
-		return validateArgs(element).row;
+		return normalizeGridNumber(validateArgs(element).row, 0);
 	}
 
 	public static setRow(element: View, value: number): void {
@@ -178,7 +182,7 @@ export class GridLayoutBase extends LayoutBase implements GridLayoutDefinition {
 	}
 
 	public static getRowSpan(element: View): number {
-		return validateArgs(element).rowSpan;
+		return normalizeGridNumber(validateArgs(element).rowSpan, 1);
 	}
 
 	public static setRowSpan(element: View, value: number): void {
@@ -367,7 +371,7 @@ export const columnProperty = new Property<View, number>({
 			grid.onColumnChanged(target, oldValue, newValue);
 		}
 	},
-	valueConverter: (v) => Math.max(0, parseInt(v)),
+	valueConverter: (v) => normalizeGridNumber(parseInt(v, 10), 0),
 });
 columnProperty.register(View);
 
@@ -380,7 +384,7 @@ export const columnSpanProperty = new Property<View, number>({
 			grid.onColumnSpanChanged(target, oldValue, newValue);
 		}
 	},
-	valueConverter: (v) => Math.max(1, parseInt(v)),
+	valueConverter: (v) => normalizeGridNumber(parseInt(v, 10), 1),
 });
 columnSpanProperty.register(View);
 
@@ -393,7 +397,7 @@ export const rowProperty = new Property<View, number>({
 			grid.onRowChanged(target, oldValue, newValue);
 		}
 	},
-	valueConverter: (v) => Math.max(0, parseInt(v)),
+	valueConverter: (v) => normalizeGridNumber(parseInt(v, 10), 0),
 });
 rowProperty.register(View);
 
@@ -406,7 +410,7 @@ export const rowSpanProperty = new Property<View, number>({
 			grid.onRowSpanChanged(target, oldValue, newValue);
 		}
 	},
-	valueConverter: (v) => Math.max(1, parseInt(v)),
+	valueConverter: (v) => normalizeGridNumber(parseInt(v, 10), 1),
 });
 rowSpanProperty.register(View);
 

@@ -1,4 +1,4 @@
-import { GridLayoutBase, ItemSpec as ItemSpecBase, rowProperty, columnProperty, rowSpanProperty, columnSpanProperty, GridUnitType } from './grid-layout-common';
+import { GridLayoutBase, ItemSpec as ItemSpecBase, rowProperty, columnProperty, rowSpanProperty, columnSpanProperty, GridUnitType, normalizeGridNumber } from './grid-layout-common';
 import { View } from '../../core/view';
 import { layout } from '../../../utils';
 
@@ -15,10 +15,10 @@ function makeNativeSetter<T>(setter: (lp: org.nativescript.widgets.CommonLayoutP
 	};
 }
 
-View.prototype[rowProperty.setNative] = makeNativeSetter<number>((lp, value) => (lp.row = value));
-View.prototype[columnProperty.setNative] = makeNativeSetter<number>((lp, value) => (lp.column = value));
-View.prototype[rowSpanProperty.setNative] = makeNativeSetter<number>((lp, value) => (lp.rowSpan = value));
-View.prototype[columnSpanProperty.setNative] = makeNativeSetter<number>((lp, value) => (lp.columnSpan = value));
+View.prototype[rowProperty.setNative] = makeNativeSetter<number>((lp, value) => (lp.row = normalizeGridNumber(value, 0)));
+View.prototype[columnProperty.setNative] = makeNativeSetter<number>((lp, value) => (lp.column = normalizeGridNumber(value, 0)));
+View.prototype[rowSpanProperty.setNative] = makeNativeSetter<number>((lp, value) => (lp.rowSpan = normalizeGridNumber(value, 1)));
+View.prototype[columnSpanProperty.setNative] = makeNativeSetter<number>((lp, value) => (lp.columnSpan = normalizeGridNumber(value, 1)));
 
 ItemSpecBase.prototype.toJSON = function () {
 	let result;
